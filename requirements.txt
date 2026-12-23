@@ -1,0 +1,3 @@
+openai>=3.74,<4
+requests>=2.32
+markdownify>=0.14
