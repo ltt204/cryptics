@@ -42,12 +42,13 @@ class SyncService:
         self._max_articles = max_articles
 
     def run(self) -> SyncReport:
-        articles = self._scraper.fetch_published_articles(self._max_articles)
-        documents = [convert_article_to_document(a) for a in articles]
-        self._save_markdown_files(documents)
-        log.info("scraped %d articles -> %s/", len(documents), self._output_dir)
+        """Scrape, compare with the vector store, and upload only new/changed articles."""
+        latest_articles = self._scraper.fetch_published_articles(self._max_articles)
+        latest_documents = [convert_article_to_document(a) for a in latest_articles]
+        self._save_markdown_files(latest_documents)
+        log.info("scraped %d articles -> %s/", len(latest_documents), self._output_dir)
 
-        plan = build_sync_plan(documents, self._store.list_stored_documents())
+        plan = build_sync_plan(latest_documents, self._store.list_stored_documents())
         if self._max_articles:  # partial test run: articles outside the limit are not "removed"
             plan = replace(plan, removed_file_ids=[])
 
@@ -68,6 +69,7 @@ class SyncService:
         )
 
     def _save_markdown_files(self, documents: list[MarkdownDocument]) -> None:
+        """Saves the Markdown content of each document to a local file."""
         self._output_dir.mkdir(exist_ok=True)
         for document in documents:
             (self._output_dir / document.file_name).write_text(document.content, encoding="utf-8")

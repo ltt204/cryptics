@@ -4,7 +4,6 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Article:
-    """A published help-center article as returned by the Zendesk API."""
     id: str
     title: str
     url: str
@@ -13,7 +12,6 @@ class Article:
 
 @dataclass(frozen=True)
 class MarkdownDocument:
-    """An article converted to Markdown, ready to be uploaded."""
     article_id: str
     file_name: str
     content: str
@@ -22,7 +20,6 @@ class MarkdownDocument:
 
 @dataclass(frozen=True)
 class StoredDocument:
-    """A file that already lives in the vector store."""
     file_id: str
     article_id: str | None
     content_hash: str | None
@@ -31,7 +28,6 @@ class StoredDocument:
 
 @dataclass(frozen=True)
 class SyncPlan:
-    """What one run has to do, decided by comparing scraped documents with stored ones."""
     to_add: list[MarkdownDocument]
     to_update: list[MarkdownDocument]
     unchanged: list[MarkdownDocument]
