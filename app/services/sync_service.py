@@ -43,11 +43,14 @@ class SyncService:
 
     def run(self) -> SyncReport:
         """Scrape, compare with the vector store, and upload only new/changed articles."""
+        
+        # Scrape and convert the latest articles to MarkdownDocument objects.
         latest_articles = self._scraper.fetch_published_articles(self._max_articles)
         latest_documents = [convert_article_to_document(a) for a in latest_articles]
         self._save_markdown_files(latest_documents)
         log.info("scraped %d articles -> %s/", len(latest_documents), self._output_dir)
 
+        # Get the current state of the vector store and consider what to add, update, skip, or remove.
         plan = build_sync_plan(latest_documents, self._store.list_stored_documents())
         if self._max_articles:  # partial test run: articles outside the limit are not "removed"
             plan = replace(plan, removed_file_ids=[])
@@ -56,7 +59,8 @@ class SyncService:
         failed_ids = self._upload_all(to_upload)
         # Delete old versions only after the new ones are in.
         for file_id in plan.replaced_file_ids + plan.removed_file_ids:
-            self._store.delete_stored_document(file_id)
+            if file_id not in failed_ids:  # don't delete the old version if the new one failed to upload
+                self._store.delete_stored_document(file_id)
 
         uploaded = [d for d in to_upload if d.article_id not in failed_ids]
         return SyncReport(
