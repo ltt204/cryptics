@@ -13,6 +13,7 @@ class Article:
 @dataclass(frozen=True)
 class MarkdownDocument:
     article_id: str
+    article_url: str
     file_name: str
     content: str
     content_hash: str  # sha256 of content; changes only when the article text changes

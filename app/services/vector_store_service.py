@@ -53,7 +53,7 @@ class VectorStoreService:
         self._client.vector_stores.files.create_and_poll(
             uploaded.id,
             vector_store_id=self.store_id,
-            attributes={"article_id": document.article_id, "hash": document.content_hash},
+            attributes={"article_id": document.article_id, "hash": document.content_hash, "citation": document.article_url},
             chunking_strategy=CHUNKING_STRATEGY,
         )
 

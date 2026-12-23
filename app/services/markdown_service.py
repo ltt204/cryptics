@@ -15,19 +15,20 @@ def file_name_from_url(article_url: str) -> str:
     return article_url.rstrip("/").rsplit("/", 1)[-1] + ".md"
 
 
-def _article_to_markdown(article: Article) -> str:
+def article_to_markdown(article: Article) -> str:
     soup = BeautifulSoup(article.body_html, "html.parser")
     for tag in soup(["script", "style"]):  # markdownify keeps their text, so drop them first
         tag.decompose()
     body = markdownify(str(soup), heading_style="ATX")
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
-    return f"# {article.title}\n\n{body}\n"
+    return f"# {article.title}\n\nArticle URL: {article.url}\n\n{body}\n"
 
 
 def convert_article_to_document(article: Article) -> MarkdownDocument:
-    content = _article_to_markdown(article)
+    content = article_to_markdown(article)
     return MarkdownDocument(
         article_id=article.id,
+        article_url=article.url,
         file_name=file_name_from_url(article.url),
         content=content,
         content_hash=hashlib.sha256(content.encode()).hexdigest(),
