@@ -9,7 +9,7 @@ from pathlib import Path
 
 from openai import OpenAI
 
-from scraper import fetch_articles, slug, to_markdown
+from scraper import fetch_articles, get_slug_from_url, to_markdown
 
 STORE_NAME = os.getenv("VECTOR_STORE_NAME", "kb-support-articles")
 OUT_DIR = Path(os.getenv("OUT_DIR", "out"))
@@ -87,7 +87,7 @@ def main():
     for a in articles:
         aid = str(a["id"])
         md = to_markdown(a)
-        names[aid] = slug(a) + ".md"
+        names[aid] = get_slug_from_url(a) + ".md"
         mds[aid] = md
         docs[aid] = hashlib.sha256(md.encode()).hexdigest()
         (OUT_DIR / names[aid]).write_text(md, encoding="utf-8")

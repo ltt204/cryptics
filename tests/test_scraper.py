@@ -1,11 +1,11 @@
-from scraper import slug, to_markdown
+from scraper import get_slug_from_url, to_markdown
 
 A = {"title": "T", "html_url": "https://h/hc/en-us/articles/12-Add-Video", "draft": False,
      "body": "<h2>Step</h2><p>See <a href='/hc/en-us/articles/5'>this</a></p><pre>code()</pre><style>x{}</style>"}
 
 
 def test_slug():
-    assert slug(A) == "12-Add-Video"
+    assert get_slug_from_url(A) == "12-Add-Video"
 
 
 def test_markdown_keeps_structure_and_url():
