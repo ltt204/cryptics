@@ -18,6 +18,7 @@ jobs:
         run: grep RESULT run.log >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true  # the log is also in the job output and step summary; a full artifact quota must not fail the run
         with:
           name: run-log
           path: run.log
