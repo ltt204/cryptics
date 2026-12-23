@@ -2,11 +2,12 @@
 
 Support-article bot: scrapes a Zendesk help center to Markdown, keeps an OpenAI vector store in sync (only the delta), and an assistant with `file_search` answers questions from it.
 
-## How it works
-- **Scrape:** published articles come from the public Zendesk API (`app/services/scraper_service.py`) and are converted to Markdown (headings, code blocks and relative links kept; scripts/styles dropped) in `app/services/markdown_service.py`. Each file starts with `# title` and an `Article URL:` line so the bot can cite it.
-- **Delta:** every file in the vector store carries `article_id`, `hash` and `citation` attributes, so the store itself is the job's memory (no database or volume). On each run `build_sync_plan()` compares the new content hash with the stored one: new articles are **added**, changed ones **updated** (old version deleted after the new one is indexed), unchanged ones **skipped**, unpublished ones **removed**. The counts are logged as `RESULT added=… updated=… skipped=… removed=… failed=…`.
-- **Upload:** files are uploaded through the OpenAI API only (`app/services/vector_store_service.py`), never by hand in the UI.
-- **Chunking:** static, 800 tokens with 200 overlap. Articles are short and heading-structured, so a chunk is roughly one section, and the overlap keeps multi-step instructions from being cut in half. The API does not report chunk counts, so the log shows an *estimate* (~4 characters per token).
+## Chunking strategy
+- Static chunking: 800 tokens per chunk with 200 tokens of overlap.
+- Articles are short and heading-structured, so a chunk is roughly one section, and the overlap keeps multi-step instructions from being cut in half.
+- The API does not report chunk counts, so the log shows an *estimate* (~4 characters per token). The first full run embedded 399 files, about 1170 chunks (estimated).
+
+Scraped Markdown samples (5 of 399): [`docs/sample_markdown/`](docs/sample_markdown/). Each file starts with the title and an `Article URL:` line.
 
 ## Setup
 
@@ -46,7 +47,7 @@ docker build -t job . && docker run --rm -e OPENAI_API_KEY=... job
 ```
 
 ## GCP Job Logs
-I used Cloud Run Job to run the sync job, and Cloud Scheduler to trigger it once a day at 00:00 UTC (07:00 in Vietnam):
+I used Cloud Run Job to run the sync job, and Cloud Scheduler to trigger it once a day at 00:00 UTC (07:00 in Vietnam). The first full run (execution `cryptics-sync-7j72c`) added 399 files; later runs skip them all:
 
 ![Execution Page](docs/gcp_logs/cloud-run-job-execution.png)
 
@@ -56,9 +57,9 @@ Since GCP project cannot be public, here are screenshots of the run logs (25s, s
 
 
 ## Sample answer
-![How can I add a YouTube video?](docs/openai_playground/add_video_youtube.png)
-
-![How can I set up Wi-Fi on a Raspberry Pi?](docs/openai_playground/set_up_wifi.png)
+- Model: `gpt-6-luna`
+- Question: "How do I add a YouTube video?"
+![How do I add a YouTube video?](docs/openai_playground/add_video_youtube.png)
 
 ## Not done / known limits
 - Chunk count is estimated, not read from the API.
