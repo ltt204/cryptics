@@ -23,9 +23,17 @@ docker build -t job . && docker run --rm -e OPENAI_API_KEY=... job
 ```
 Assistant: in the OpenAI Playground (Responses), paste the system prompt from `ask.py`, enable **File search** and select the `kb-support-articles` vector store.
 
-## Daily job
-`.github/workflows/daily-sync.yml` builds the Docker image and runs it once a day (02:00 UTC) on GitHub Actions; the key is the `OPENAI_API_KEY` repo secret.
-Logs / last run: **TODO: link to Actions run**
+## Daily job (hosting)
+Hosted on **Google Cloud**: the Docker image lives in Artifact Registry and runs as a **Cloud Run Job** (`cryptics-sync`, `asia-southeast1`); **Cloud Scheduler** triggers it once a day (02:00 UTC). `OPENAI_API_KEY` comes from Secret Manager, not from the image.
+```bash
+IMAGE=asia-southeast1-docker.pkg.dev/cryptics-518606/cryptics/job:v1
+docker buildx build --platform linux/amd64 -t $IMAGE --push .
+gcloud run jobs create cryptics-sync --image $IMAGE --region asia-southeast1 \
+  --service-account job-runner@cryptics-518606.iam.gserviceaccount.com \
+  --set-secrets OPENAI_API_KEY=openai-api-key:latest --max-retries 1 --task-timeout 30m
+gcloud run jobs execute cryptics-sync --wait     # manual run; logs: Cloud Run > Jobs > cryptics-sync > Logs
+```
+Schedule: **TODO: add the Cloud Scheduler command once created.** Logs / last run: **TODO: link or screenshot**
 
 ## Sample answer
 **TODO: screenshot of "How do I add a YouTube video?" with cited URLs**
