@@ -1,0 +1,1 @@
+"""Cryptics application package."""
