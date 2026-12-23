@@ -16,8 +16,8 @@ pip install -r requirements.txt
 
 ## Run
 ```bash
-python main.py                      # MAX_ARTICLES=5 python main.py for a quick test
-python ask.py "How do I add a YouTube video?"
+python -m app.main                      # MAX_ARTICLES=5 python -m app.main for a quick test
+python -m app.ask "How do I add a YouTube video?"
 pytest
 docker build -t job . && docker run --rm -e OPENAI_API_KEY=... job
 ```

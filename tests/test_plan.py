@@ -1,4 +1,4 @@
-from main import est_chunks, plan
+from app.main import est_chunks, plan
 
 
 def ex(fid, aid, h, ok=True):

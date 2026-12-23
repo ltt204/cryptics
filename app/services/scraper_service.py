@@ -26,7 +26,7 @@ def fetch_articles(limit=None) -> List[dict]:
             r.raise_for_status()
             data = r.json()
             for article in data["articles"]: 
-                if not data["draft"]:
+                if not article["draft"]:
                     out.append(article)
             url = data["next_page"]
             if limit and len(out) >= limit:

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from openai import OpenAI
 
-from scraper import fetch_articles, get_slug_from_url, to_markdown
+from .services.scraper_service import fetch_articles, get_slug_from_url, to_markdown
 
 STORE_NAME = os.getenv("VECTOR_STORE_NAME", "kb-support-articles")
 OUT_DIR = Path(os.getenv("OUT_DIR", "out"))

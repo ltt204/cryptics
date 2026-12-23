@@ -4,7 +4,7 @@ import sys
 
 from openai import OpenAI
 
-from main import STORE_NAME, get_store
+from app.main import STORE_NAME, get_store
 
 SYSTEM_PROMPT = """You are OptiBot, the customer-support bot for OptiSigns.com.
 • Tone: helpful, factual, concise.
