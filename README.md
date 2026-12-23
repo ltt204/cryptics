@@ -3,28 +3,33 @@
 Support-article bot: scrapes a Zendesk help center to Markdown, keeps an OpenAI vector store in sync (only the delta), and a Responses-API assistant with `file_search` answers from it.
 
 ## How it works
-- `scraper.py` pulls published articles from the public Zendesk API, converts HTML to Markdown (headings, code blocks and relative links kept; scripts/styles dropped). Each file starts with `# title` and an `Article URL:` line so the bot can cite it. Files are written to `out/<slug>.md`.
-- `main.py` hashes each file and compares it with the `article_id`/`hash` attributes stored on the files already in the vector store (the store is the state, so the job needs no volume or DB). Then it uploads only **added** and **updated** files (old version deleted after the new one is indexed), deletes **removed** ones, and logs `added/updated/skipped/removed/failed`. Exit code is 0 unless an upload failed.
+```
+app/main.py                       entry point of the daily job (exits 0 unless an upload failed)
+app/services/scraper_service.py   Zendesk API -> articles
+app/services/markdown_service.py  article -> Markdown document (+ content hash)
+app/services/sync_service.py      build_sync_plan(): added / updated / unchanged / removed; runs one sync
+app/services/vector_store_service.py   the only module that talks to OpenAI's vector store
+app/services/assistant_service.py system prompt + file_search answer (used by app/ask.py)
+```
+- **Scrape:** published articles from the public Zendesk API, HTML converted to Markdown (headings, code blocks and relative links kept; scripts/styles dropped), saved as `out/<id>-<title>.md`.
+- **Delta:** each stored file carries `article_id`, `hash` and `citation` (article URL) attributes, so the vector store itself is the state and the job needs no volume or DB. Per run: upload **added** and **updated** files (the old version is deleted only after the new one is indexed), delete **removed** ones, log `added/updated/skipped/removed/failed`.
+- **Citations:** every file starts with `# title` and an `Article URL:` line, and the URL is also stored as the `citation` attribute.
 - **Chunking:** static, 800 tokens with 200 overlap. Articles are short and heading-structured, so a chunk is roughly a section; the overlap keeps multi-step instructions from being cut in half. The API does not report chunk counts, so the log shows an *estimate* (~4 chars/token).
 
-## Setup
+## Setup and run
 ```bash
 cp .env.sample .env        # set OPENAI_API_KEY
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-```
-
-## Run
-```bash
-python -m app.main                      # MAX_ARTICLES=5 python -m app.main for a quick test
-python -m app.ask "How do I add a YouTube video?"
+python -m app.main                                  # MAX_ARTICLES=5 for a quick test
+python -m app.ask "How do I add a YouTube video?"   # ask the bot from the terminal
 pytest
 docker build -t job . && docker run --rm -e OPENAI_API_KEY=... job
 ```
-Assistant: in the OpenAI Playground (Responses), paste the system prompt from `ask.py`, enable **File search** and select the `kb-support-articles` vector store.
+Assistant in the OpenAI Playground (Responses): paste the system prompt from `app/services/assistant_service.py`, enable **File search** and select the `kb-support-articles` vector store.
 
 ## Daily job (hosting)
-Hosted on **Google Cloud**: the Docker image lives in Artifact Registry and runs as a **Cloud Run Job** (`cryptics-sync`, `asia-southeast1`); **Cloud Scheduler** triggers it once a day (02:00 UTC). `OPENAI_API_KEY` comes from Secret Manager, not from the image.
+Runs on **Google Cloud**: the image lives in Artifact Registry and runs as a **Cloud Run Job** (`cryptics-sync`, `asia-southeast1`); **Cloud Scheduler** triggers it once a day (02:00 UTC). `OPENAI_API_KEY` comes from Secret Manager, not from the image.
 ```bash
 IMAGE=asia-southeast1-docker.pkg.dev/cryptics-518606/cryptics/job:v1
 docker buildx build --platform linux/amd64 -t $IMAGE --push .
@@ -44,3 +49,4 @@ First run: 399 scraped, 399 added (~1170 chunks est.). Re-run: 0 added, 0 update
 ## Not done / known limits
 - Chunk count is estimated, not read from the API.
 - The vector store file listing can briefly lag right after a big upload, so an immediate re-run may re-upload one file; a later run is stable.
+- `Article URL:` is in the text of the first chunk of each article only; the `citation` attribute is the fallback.
