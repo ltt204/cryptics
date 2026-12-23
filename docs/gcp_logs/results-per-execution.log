@@ -1,0 +1,9 @@
+# Cloud Run Job "cryptics-sync" (project cryptics-518606, asia-southeast1) - RESULT line of each execution
+# exported with: gcloud logging read '<filter>' --freshness=7d --order=asc
+# columns: timestamp, execution, message
+
+2026-12-23T07:24:44.388177Z	cryptics-sync-l6hr4	2026-12-23 07:24:44,386 INFO RESULT added=0 updated=0 skipped=399 removed=0 failed=0
+2026-12-23T07:32:20.708726Z	cryptics-sync-kf6x5	2026-12-23 07:32:20,706 INFO RESULT added=0 updated=0 skipped=399 removed=0 failed=0
+2026-12-23T07:32:48.848987Z	cryptics-sync-57nsz	2026-12-23 07:32:48,846 INFO RESULT added=0 updated=0 skipped=399 removed=0 failed=0
+2026-12-23T07:34:53.094857Z	cryptics-sync-wrqpk	2026-12-23 07:34:53,093 INFO RESULT added=0 updated=0 skipped=399 removed=0 failed=0
+2026-12-23T07:53:09.083896Z	cryptics-sync-7j72c	2026-12-23 07:53:09,082 INFO RESULT added=399 updated=0 skipped=0 removed=0 failed=0

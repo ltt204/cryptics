@@ -1,0 +1,36 @@
+# Cloud Run Job "cryptics-sync" (project cryptics-518606, asia-southeast1) - all log lines
+# exported with: gcloud logging read '<filter>' --freshness=7d --order=asc
+# columns: timestamp, execution, message
+
+2026-12-23T07:19:14.331408Z		
+2026-12-23T07:19:22.060339Z		
+2026-12-23T07:24:39.017361Z	cryptics-sync-l6hr4	2026-12-23 07:24:39,015 INFO scraped 399 articles -> out/
+2026-12-23T07:24:44.388155Z	cryptics-sync-l6hr4	2026-12-23 07:24:44,386 INFO vector store vs_6b2930df49fc8191a90e39b2db62c142
+2026-12-23T07:24:44.388175Z	cryptics-sync-l6hr4	2026-12-23 07:24:44,386 INFO estimated chunks embedded: 0
+2026-12-23T07:24:44.388177Z	cryptics-sync-l6hr4	2026-12-23 07:24:44,386 INFO RESULT added=0 updated=0 skipped=399 removed=0 failed=0
+2026-12-23T07:24:44.574685Z	cryptics-sync-l6hr4	Container called exit(0).
+2026-12-23T07:24:47.231476Z	cryptics-sync-l6hr4	
+2026-12-23T07:32:14.444916Z	cryptics-sync-kf6x5	2026-12-23 07:32:14,442 INFO scraped 399 articles -> out/
+2026-12-23T07:32:20.708695Z	cryptics-sync-kf6x5	2026-12-23 07:32:20,706 INFO vector store vs_6b2930df49fc8191a90e39b2db62c142
+2026-12-23T07:32:20.708701Z	cryptics-sync-kf6x5	2026-12-23 07:32:20,706 INFO estimated chunks embedded: 0
+2026-12-23T07:32:20.708726Z	cryptics-sync-kf6x5	2026-12-23 07:32:20,706 INFO RESULT added=0 updated=0 skipped=399 removed=0 failed=0
+2026-12-23T07:32:20.927867Z	cryptics-sync-kf6x5	Container called exit(0).
+2026-12-23T07:32:23.369483Z	cryptics-sync-kf6x5	
+2026-12-23T07:32:44.654311Z	cryptics-sync-57nsz	2026-12-23 07:32:44,651 INFO scraped 399 articles -> out/
+2026-12-23T07:32:48.848966Z	cryptics-sync-57nsz	2026-12-23 07:32:48,846 INFO vector store vs_6b2930df49fc8191a90e39b2db62c142
+2026-12-23T07:32:48.848973Z	cryptics-sync-57nsz	2026-12-23 07:32:48,846 INFO estimated chunks embedded: 0
+2026-12-23T07:32:48.848987Z	cryptics-sync-57nsz	2026-12-23 07:32:48,846 INFO RESULT added=0 updated=0 skipped=399 removed=0 failed=0
+2026-12-23T07:32:49.031143Z	cryptics-sync-57nsz	Container called exit(0).
+2026-12-23T07:32:52.827069Z	cryptics-sync-57nsz	
+2026-12-23T07:34:48.420266Z	cryptics-sync-wrqpk	2026-12-23 07:34:48,418 INFO scraped 399 articles -> out/
+2026-12-23T07:34:53.094674Z	cryptics-sync-wrqpk	2026-12-23 07:34:53,093 INFO vector store vs_6b2930df49fc8191a90e39b2db62c142
+2026-12-23T07:34:53.094715Z	cryptics-sync-wrqpk	2026-12-23 07:34:53,093 INFO estimated chunks embedded: 0
+2026-12-23T07:34:53.094857Z	cryptics-sync-wrqpk	2026-12-23 07:34:53,093 INFO RESULT added=0 updated=0 skipped=399 removed=0 failed=0
+2026-12-23T07:34:53.259450Z	cryptics-sync-wrqpk	Container called exit(0).
+2026-12-23T07:34:56.919613Z	cryptics-sync-wrqpk	
+2026-12-23T07:36:59.217987Z	cryptics-sync-7j72c	2026-12-23 07:36:59,216 INFO scraped 399 articles -> out/
+2026-12-23T07:53:09.083865Z	cryptics-sync-7j72c	2026-12-23 07:53:09,081 INFO vector store vs_6b2b7a1c5fec81918575e68871cce51a
+2026-12-23T07:53:09.083874Z	cryptics-sync-7j72c	2026-12-23 07:53:09,082 INFO estimated chunks embedded: 1170
+2026-12-23T07:53:09.083896Z	cryptics-sync-7j72c	2026-12-23 07:53:09,082 INFO RESULT added=399 updated=0 skipped=0 removed=0 failed=0
+2026-12-23T07:53:09.258897Z	cryptics-sync-7j72c	Container called exit(0).
+2026-12-23T07:53:13.601126Z	cryptics-sync-7j72c
